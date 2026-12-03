@@ -60,8 +60,8 @@ architecture Behavioral of Input_cache is
 
 begin
     
-    -- Chunk MUX --
-    ChMUX: process(RCh_Cnt, R_en, ChEN)
+    -- Chunk Decoder --
+    ChDec: process(RCh_Cnt, R_en, ChEN)
     begin
         ChEN <= "0000";
         case RCh_Cnt is
@@ -78,8 +78,8 @@ begin
         end case;
     end process;
 
-    -- Row MUX --
-    RMUX: process(R_Sel, R_en, RoEN)
+    -- Row Decoder --
+    RoDec: process(R_Sel, R_en, RoEN)
     begin
         RoEN <= "000";
         case R_Sel is
@@ -95,7 +95,7 @@ begin
     end process;
     
     
-    -- Chache registers --
+    -- Cache registers --
     R0: Reg32 port map(
         RESET => RESET, CLK => CLK, EN0 => ChEN(0), EN1 => RoEN(0), D_in => RAM_in, Q_out => Word0);
     

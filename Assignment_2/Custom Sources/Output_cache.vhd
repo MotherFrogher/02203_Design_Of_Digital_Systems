@@ -59,8 +59,8 @@ architecture Behavioral of Output_cache is
 
 begin
 
-    -- Cache MUX --
-    CMUX: process(W_Sel, W_en, CEn)
+    -- Cache Decoder --
+    CDec: process(W_Sel, W_en, CEn)
     begin
         CEn <= "00";
         case W_sel is
@@ -73,7 +73,7 @@ begin
         end case;
     end process;
 
-    -- Chache registers --
+    -- Cache registers --
     R0: Reg32 port map(
         RESET => RESET, CLK => CLK, EN0 => CEn(0), EN1 => '1', D_in => Word0, Q_out => RAM0);
     
